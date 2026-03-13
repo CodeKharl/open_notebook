@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+
+cleanup() {
+    if [[ -n "$VIRTUAL_ENV" ]] && declare -F deactivate &>/dev/null; then
+        echo 'virtual environment deactivated.'
+        deactivate
+    fi
+}
+
+get_venv_path() {
+    for path in .venv venv; do
+        if [[ -d "$path" ]]; then
+            echo "$path"
+            return 0
+        fi
+    done
+
+    echo "unable to find the venv path." >&2
+    return 1
+}
+
+trap cleanup EXIT
+
+VENV_PATH="$(get_venv_path)" || exit 1
+ACTIVATE_SCRIPT="$VENV_PATH/bin/activate"
+NOTEBOOK='notebook'
+
+if ! [[ -f "$ACTIVATE_SCRIPT" ]]; then
+    echo "activate script not found: $ACTIVATE_SCRIPT" >&2
+    exit 1
+fi
+
+. "$ACTIVATE_SCRIPT"
+echo "Virtual environment activated: $ACTIVATE_SCRIPT"
+
+if ! pip show "$NOTEBOOK" &>/dev/null; then
+    echo "activated pip has no $NOTEBOOK installed." >&2
+    exit 1
+fi
+
+echo 'launching jupyter notebook!'
+jupyter "$NOTEBOOK"
