@@ -20,7 +20,7 @@ A lightweight bash script for managing Jupyter Notebook sessions inside a Python
 git clone https://github.com/CodeKharl/open-notebook.git
 
 # Make it executable
-chmod +x open-notebook.sh
+chmod +x open-notebook
 ```
 
 ## Usage
@@ -28,13 +28,13 @@ chmod +x open-notebook.sh
 Move the script to the directory containing your virtual environment:
 
 ```bash
-cd open-notebook.sh <venv-path>
+cd open-notebook <venv-path>
 ```
 
 Run the script:
 
 ```bash
-./open-notebook.sh
+./open-notebook
 ```
 
 The script will:
@@ -48,5 +48,5 @@ The script will:
 ```
 your-project/
 ├── venv/           # or .venv/
-└── open-notebook.sh
+└── open-notebook
 ```
